@@ -123,11 +123,12 @@ def main():
 
     while True:
         print("\nMenu:\n1. Insert(before)\n2. Search\n3. Update\n4. Delete\n5. Display\n6. Exit")
-        choice = input("Choice: ")
-        if not choice.isdigit():
+        while True:
+            choice = input("Choice: ")
+            if choice.isdigit() and int(choice) >= 1 and int(choice) <= 6:
+                choice = int(choice)
+                break
             print("Invalid Input")
-            continue
-        choice = int(choice)
 
         if choice == 1:
             if EmpID.head is None:
@@ -180,6 +181,12 @@ def main():
                             break
                         print("Invalid Input")
 
+                    while True:
+                        performance = input("Enter Employee Performance(Outstanding/VerySatisfactory/Satisfactory/NeedsImprovement): ").lower()
+                        if performance.isalpha():
+                            break
+                        print("Invalid Input")
+
                     if status == "R":
                         rate_day = 800
                     elif status == "P":
@@ -203,11 +210,11 @@ def main():
                     basic = regular * rate_hour
                     overtime_pay = overtime * rate_hour * 1.5
 
-                    if hours > 120:
+                    if performance == "outstanding" and hours > 120:
                         bonus = basic * 0.08
-                    elif hours == 120:
+                    elif performance == "verysatisfactory" and hours == 120:
                         bonus = basic * 0.05
-                    elif hours >= 100:
+                    elif performance == "satisfactory" and hours >= 100 and hours < 120:
                         bonus = basic * 0.02
                     else:
                         bonus = 0
@@ -324,6 +331,12 @@ def main():
                                 dependents = int(dependents)
                                 break
                             print("Invalid Input")
+
+                        while True:
+                            performance = input("Enter Employee Performance(Outstanding/VerySatisfactory/Satisfactory/NeedsImprovement): ").lower()
+                            if performance.isalpha():
+                                break
+                            print("Invalid Input")
                     
                         if status == "R":
                             rate_day = 800
@@ -348,11 +361,11 @@ def main():
                         basic = regular * rate_hour
                         overtime_pay = overtime * rate_hour * 1.5
                     
-                        if hours > 120:
+                        if performance == "outstanding" and hours > 120:
                             bonus = basic * 0.08
-                        elif hours == 120:
+                        elif performance == "verysatisfactory" and hours == 120:
                             bonus = basic * 0.05
-                        elif hours >= 100:
+                        elif performance == "satisfactory" and hours >= 100 and hours < 120:
                             bonus = basic * 0.02
                         else:
                             bonus = 0
@@ -479,6 +492,12 @@ def main():
                             ndependents = int(ndependents)
                             break
                         print("Invalid Input")
+
+                    while True:
+                        nperformance = input("Enter Employee Performance(Outstanding/VerySatisfactory/Satisfactory/NeedsImprovement): ").lower()
+                        if nperformance.isalpha():
+                            break
+                        print("Invalid Input")
                                         
                     if nstatus == "R":
                         rate_day = 800
@@ -503,11 +522,11 @@ def main():
                     basic = regular * rate_hour
                     overtime_pay = overtime * rate_hour * 1.5
                                         
-                    if nhours > 120:
+                    if nperformance == "outstanding" and nhours > 120:
                         bonus = basic * 0.08
-                    elif nhours == 120:
+                    elif nperformance == "verysatisfactory" and nhours == 120:
                         bonus = basic * 0.05
-                    elif nhours >= 100:
+                    elif nperformance == "satisfactory" and nhours >= 100 and nhours < 120:
                         bonus = basic * 0.02
                     else:
                         bonus = 0
@@ -613,8 +632,5 @@ def main():
         elif choice == 6:
             print("Exited Successfully")
             break
-
-        else:
-            print("Invalid Input.")
 
 main()
