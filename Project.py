@@ -57,7 +57,7 @@ class Clark:
                 return position
             current = current.next
             position += 1
-        print(f"Employee ID {key} not found.")
+        print("Employee not found.")
         return -1
 
     def get_data(self, position):
@@ -87,6 +87,8 @@ class Clark:
 
         if current and current.data == key:
             self.head = current.next
+            if self.head:
+                self.head.prev = None
             return position
 
         while current and current.data != key:
@@ -95,19 +97,21 @@ class Clark:
             position += 1
 
         if current is None:
-            print(f"{key} is not found")
+            print("Employee not found.")
             return -1
         
         prev.next = current.next
+        if current.next:
+            current.next.prev = prev
         return position
-
+    
     def display(self):
         current = self.head
         if current is None:
             print("None")
             return
         while current:
-            print(current.data, end=" <->")
+            print(current.data, end=" <-> ")
             current = current.next
         print("None")
 
